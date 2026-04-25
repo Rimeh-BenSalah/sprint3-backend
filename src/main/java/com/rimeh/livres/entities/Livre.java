@@ -1,6 +1,7 @@
 package com.rimeh.livres.entities;
 
 import java.util.Date;
+import java.util.List;
 
 import org.springframework.format.annotation.DateTimeFormat;
 
@@ -8,7 +9,10 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
+import jakarta.persistence.OneToMany;
+import jakarta.persistence.OneToOne;
 import jakarta.validation.constraints.*;
 
 @Entity
@@ -35,22 +39,36 @@ public class Livre {
     @PastOrPresent(message = "La date doit être passée ou aujourd'hui")
     @DateTimeFormat(pattern = "yyyy-MM-dd")
     private Date Datedepublication;
-
-    @NotNull(message = "L'email est obligatoire")
-    @Email(message = "Email invalide")
-    private String email;
+     
+   
+    //private String email;
 
     @ManyToOne
+    @JoinColumn(name = "idThe")
     private Theme theme;
 
-    public Livre() {}
+    
+    @OneToMany (mappedBy = "livre")
+    private List<Image> images;
+    
+    private String imagePath;
+    
+    public String getImagePath() {
+		return imagePath;
+	}
+
+	public void setImagePath(String imagePath) {
+		this.imagePath = imagePath;
+	}
+
+	public Livre() {}
 
     public Livre(String nomLivre, String auteur, Double prixLivre, Date Datedepublication, String email) {
         this.nomLivre = nomLivre;
         this.auteur = auteur;
         this.prixLivre = prixLivre;
         this.Datedepublication = Datedepublication;
-        this.email = email;
+        //this.email = email;
     }
 
     // Getters et setters
@@ -69,15 +87,24 @@ public class Livre {
     public Date getDatedepublication() { return Datedepublication; }
     public void setDatedepublication(Date Datedepublication) { this.Datedepublication = Datedepublication; }
 
-    public String getEmail() { return email; }
-    public void setEmail(String email) { this.email = email; }
+   /* public String getEmail() { return email; }
+    public void setEmail(String email) { this.email = email; }*/
 
     public Theme getTheme() { return theme; }
     public void setTheme(Theme theme) { this.theme = theme; }
+    
 
-    @Override
+    public List<Image> getImages() {
+		return images;
+	}
+
+	public void setImages(List<Image> images) {
+		this.images = images;
+	}
+
+	@Override
     public String toString() {
         return "Livre [idLivre=" + idLivre + ", nomLivre=" + nomLivre + ", auteur=" + auteur +
-               ", prixLivre=" + prixLivre + ", Datedepublication=" + Datedepublication + ", email=" + email + "]";
+               ", prixLivre=" + prixLivre + ", Datedepublication=" + Datedepublication + "]";
     }
 }
